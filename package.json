@@ -1,46 +1,62 @@
 {
   "name": "ufw-manager-gui",
-  "version": "1.0.2",
-  "description": "A GUI for managing UFW (Uncomplicated Firewall) on Linux",
+  "version": "2.0.0",
+  "description": "Desktop app for managing UFW (Uncomplicated Firewall) on remote Linux hosts over SSH",
+  "license": "MIT",
   "main": "./out/main/index.js",
+  "type": "module",
   "author": "joansitohprah@gmail.com",
-  "homepage": "https://joancabrera.info",
+  "homepage": "https://github.com/Joansitoh/ufw_manager_gui",
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
-    "format": "prettier --write .",
-    "lint": "eslint . --ext .js,.jsx,.cjs,.mjs,.ts,.tsx,.cts,.mts --fix",
-    "start": "electron-vite preview",
     "dev": "electron-vite dev",
     "build": "electron-vite build",
-    "postinstall": "electron-builder install-app-deps",
+    "start": "electron-vite preview",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "npm run build && node test/e2e.mjs",
+    "check": "npm run typecheck && npm run lint && npm test && npm run build",
     "build:unpack": "npm run build && electron-builder --dir",
     "build:win": "npm run build && electron-builder --win",
     "build:mac": "npm run build && electron-builder --mac",
     "build:linux": "npm run build && electron-builder --linux"
   },
-  "dependencies": {
-    "@chakra-ui/react": "^2.8.2",
-    "@electerm/ssh2": "^1.14.0",
-    "@electron-toolkit/utils": "^3.0.0",
-    "@emotion/react": "^11.11.4",
-    "@emotion/styled": "^11.11.5",
-    "framer-motion": "^11.2.6",
-    "react-icons": "^5.2.1",
-    "uuid": "^9.0.1",
-    "zustand": "^4.5.2"
-  },
   "devDependencies": {
-    "@electron-toolkit/eslint-config": "^1.0.2",
-    "@electron-toolkit/eslint-config-prettier": "^2.0.0",
-    "@vitejs/plugin-react": "^4.2.1",
-    "electron": "^28.2.0",
-    "electron-builder": "^24.9.1",
-    "electron-vite": "^3.1.0",
-    "eslint": "^8.56.0",
-    "eslint-plugin-react": "^7.33.2",
-    "prettier": "^3.2.4",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "tailwindcss": "^3.4.3",
-    "vite": "^6.3.5"
+    "@eslint/js": "^10.0.1",
+    "@fontsource-variable/onest": "^5.3.2",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/ssh2": "^1.15.6",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "zustand": "^5.1.1",
+    "ssh2": "^1.17.0"
+  },
+  "overrides": {
+    "tar": "^8.2.1",
+    "app-builder-lib": {
+      "minimatch": "^11.0.23",
+      "semver": "^7.8.6"
+    },
+    "@electron/universal": {
+      "minimatch": "^11.0.23"
+    }
   }
 }

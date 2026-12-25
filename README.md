@@ -1,142 +1,150 @@
-<p align="center">
-  <img src="https://cdn-icons-png.flaticon.com/512/6295/6295417.png" width="100" />
-</p>
-<p align="center">
-    <h1 align="center"></h1>
-</p>
-<p align="center">
-    <em>UFW MANAGER GUI</em>
-</p>
-<p align="center">
-	<img src="https://img.shields.io/github/license/Joansitoh/ufw_manager_gui?style=flat&color=0080ff" alt="license">
-	<img src="https://img.shields.io/github/last-commit/Joansitoh/ufw_manager_gui?style=flat&logo=git&logoColor=white&color=0080ff" alt="last-commit">
-	<img src="https://img.shields.io/github/languages/top/Joansitoh/ufw_manager_gui?style=flat&color=0080ff" alt="repo-top-language">
-	<img src="https://img.shields.io/github/languages/count/Joansitoh/ufw_manager_gui?style=flat&color=0080ff" alt="repo-language-count">
-<p>
-<p align="center">
-		<em>UFW MANAGER GUI is a Python application that allows you to manage UFW (Uncomplicated Firewall) ports on a remote machine via SSH. The application features a simple and user-friendly graphical interface. I'm new to this so don't kill me either.</em>
-</p>
-<p align="center">
-	<img src="https://img.shields.io/badge/electronbuilder-FFFFFF.svg?style=flat&logo=electron-builder&logoColor=black" alt="electronbuilder">
-	<img src="https://img.shields.io/badge/JavaScript-F7DF1E.svg?style=flat&logo=JavaScript&logoColor=black" alt="JavaScript">
-	<img src="https://img.shields.io/badge/Prettier-F7B93E.svg?style=flat&logo=Prettier&logoColor=black" alt="Prettier">
-	<img src="https://img.shields.io/badge/HTML5-E34F26.svg?style=flat&logo=HTML5&logoColor=white" alt="HTML5">
-	<img src="https://img.shields.io/badge/YAML-CB171E.svg?style=flat&logo=YAML&logoColor=white" alt="YAML">
-	<br>
-	<img src="https://img.shields.io/badge/Vite-646CFF.svg?style=flat&logo=Vite&logoColor=white" alt="Vite">
-	<img src="https://img.shields.io/badge/React-61DAFB.svg?style=flat&logo=React&logoColor=black" alt="React">
-	<img src="https://img.shields.io/badge/ESLint-4B32C3.svg?style=flat&logo=ESLint&logoColor=white" alt="ESLint">
-	<img src="https://img.shields.io/badge/Electron-47848F.svg?style=flat&logo=Electron&logoColor=white" alt="Electron">
-	<img src="https://img.shields.io/badge/JSON-000000.svg?style=flat&logo=JSON&logoColor=white" alt="JSON">
-</p>
-<hr>
+<div align="center">
 
-## 🔗 Quick Links
+<img src="docs/pingu.svg" width="132" alt="UFW Manager's penguin" />
 
-> - [📍 Overview](#-overview)
-> - [📦 Features](#-features)
-> - [🚀 Getting Started](#-getting-started)
->   - [⚙️ Installation](#️-installation)
->   - [🤖 Running ](#-running-)
-> - [🤝 Contributing](#-contributing)
-> - [📄 License](#-license)
+# UFW Manager
 
----
+**See and control the firewall of your Linux servers from your desktop.**<br />
+Over SSH. Nothing to install on the server. No way to lock yourself out by accident.
 
-## 📍 Overview
+[![CI](https://github.com/Joansitoh/ufw_manager_gui/actions/workflows/ci.yml/badge.svg)](https://github.com/Joansitoh/ufw_manager_gui/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Joansitoh/ufw_manager_gui?color=ff8200)](https://github.com/Joansitoh/ufw_manager_gui/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Joansitoh/ufw_manager_gui/total?color=00857c)](https://github.com/Joansitoh/ufw_manager_gui/releases)
+[![License](https://img.shields.io/badge/license-MIT-2c343f)](LICENSE.txt)
 
-![UFW GUI Manager screenshot 1](/resources/login_preview.png)
-![UFW GUI Manager screenshot 2](/resources/tables_preview.png)
-![UFW GUI Manager screenshot 3](/resources/adding_rule.png)
+[Install](#install) · [Features](#features) · [Safety](#safety) · [Development](#development)
 
----
+<br />
 
-## 📦 Features
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/rules-dark.png" />
+  <img src="docs/rules.png" width="860" alt="Each rule is a lane that crosses the firewall or stops at it" />
+</picture>
 
-<code>► Add or delete custom UFW rules</code>
-<code>► User-friendly interface</code>
-<code>► Secure SSH connection</code>
-<code>► List view of open ports</code>
+</div>
 
----
+## Install
 
-## 🚀 Getting Started
+**Windows**: paste this in PowerShell. Run it again whenever you want to update.
 
-**_Requirements_**
-
-Ensure you have the following dependencies installed on your system:
-
-- **Node.js**: `version 20.0.0` (Only for development)
-
-### ⚙️ Installation
-
-1. Clone the repository:
-
-```sh
-git clone https://github.com/Joansitoh/ufw_manager_gui/
+```powershell
+irm https://raw.githubusercontent.com/Joansitoh/ufw_manager_gui/master/install.ps1 | iex
 ```
 
-2. Change to the project directory:
+It installs the [latest release](https://github.com/Joansitoh/ufw_manager_gui/releases/latest) for
+your user, without administrator rights, after checking its SHA-256. You can
+[read the script](install.ps1) first.
 
-```sh
-cd
+**macOS and Linux**: download the file for your system from the
+[latest release](https://github.com/Joansitoh/ufw_manager_gui/releases/latest).
+
+| System                | File          |
+| --------------------- | ------------- |
+| macOS, Apple silicon  | `…-arm64.dmg` |
+| macOS, Intel          | `…-x64.dmg`   |
+| Debian, Ubuntu        | `.deb`        |
+| Any other Linux (x64) | `.AppImage`   |
+
+> [!NOTE]
+> The apps are not signed with a paid certificate. If you download them by hand, Windows shows a
+> SmartScreen notice, and macOS asks you to allow the app in _Settings › Privacy & Security_.
+
+Then add a server with its address and your SSH user. That user has to be `root` or able to use
+`sudo`. If the server has no UFW yet, the app offers to install it.
+
+## Features
+
+- 🧱 **Rules you can see.** Every rule is a lane that crosses the wall or stops at it, in the order
+  UFW reads them. Add, edit, move and delete all kinds: ports, ranges, app profiles, addresses,
+  interfaces, routed traffic, IPv4 and IPv6.
+- 📋 **Paste a command.** `ufw allow from 10.0.0.0/8 to any port 5432` fills in the form for you.
+- 🔎 **What is really exposed.** Lists what is listening on the server and who can reach it,
+  including Docker ports that skip UFW.
+- 📜 **Live log.** Search it, see who gets blocked the most, and block them in one click.
+- 🖥️ **Many servers at once**, in tabs, with a password, a key file or your SSH agent.
+- ↩️ **Undo**, default policies, log level, and rule files to copy a setup to another server.
+- 🌗 **Light and dark**, following your system.
+
+| What is exposed                                              | Who gets blocked              |
+| ------------------------------------------------------------ | ----------------------------- |
+| ![Services grouped by who can reach them](docs/services.png) | ![Firewall log](docs/log.png) |
+
+## Safety
+
+A mistake in a remote firewall can leave you outside. So each change goes through this:
+
+```mermaid
+flowchart LR
+  A[Your change] --> B{Would SSH<br/>still let you in?}
+  B -- no --> W[Warning]
+  B -- yes --> C[Back up<br/>and apply]
+  C --> D{New SSH<br/>connection works?}
+  D -- yes --> E[Done]
+  D -- no --> F[Previous rules<br/>restored]
+  C -. app cut off .-> G[Server restores them<br/>itself in 90 s]
 ```
 
-3. Install the dependencies:
+- **All or nothing.** If any command fails, everything goes back to how it was. The backup is in
+  `/var/lib/ufw-manager-gui` on the server.
+- **It gets along with fail2ban** and others who edit the rules. If they change while you are at it,
+  your change is not applied to the wrong place, and undoing warns you when it would discard theirs.
+- **Server identity.** You confirm the host key the first time, and get a warning if it changes.
+- **Passwords** are only stored if you ask, encrypted by the operating system. The sudo password
+  never appears on a command line.
+- **No free-form commands.** Rules are validated field by field; pasted commands are parsed, never
+  executed. The interface is sandboxed, without Node.js or network access.
 
-```sh
-npm install
-```
+<details>
+<summary><b>What does the app need on the server?</b></summary>
 
-### 🤖 Running
-
-Use the following command to run :
-
-```sh
-npm run dev
-```
-
-## 🤝 Contributing
-
-Contributions are welcome! Here are several ways you can contribute:
-
-- **[Submit Pull Requests](https://github.com/Joansitoh/ufw_manager_gui/blob/main/CONTRIBUTING.md)**: Review open PRs, and submit your own PRs.
-- **[Join the Discussions](https://github.com/Joansitoh/ufw_manager_gui/discussions)**: Share your insights, provide feedback, or ask questions.
-- **[Report Issues](https://github.com/Joansitoh/ufw_manager_gui/issues)**: Submit bugs found or log feature requests for .
-
-<details closed>
-    <summary>Contributing Guidelines</summary>
-
-1. **Fork the Repository**: Start by forking the project repository to your GitHub account.
-2. **Clone Locally**: Clone the forked repository to your local machine using a Git client.
-   ```sh
-   git clone https://github.com/Joansitoh/ufw_manager_gui/
-   ```
-3. **Create a New Branch**: Always work on a new branch, giving it a descriptive name.
-   ```sh
-   git checkout -b new-feature-x
-   ```
-4. **Make Your Changes**: Develop and test your changes locally.
-5. **Commit Your Changes**: Commit with a clear message describing your updates.
-   ```sh
-   git commit -m 'Implemented new feature x.'
-   ```
-6. **Push to GitHub**: Push the changes to your forked repository.
-   ```sh
-   git push origin new-feature-x
-   ```
-7. **Submit a Pull Request**: Create a PR against the original project repository. Clearly describe the changes and their motivations.
-
-Once your PR is reviewed and approved, it will be merged into the main branch.
+SSH access as `root`, or as a user who can use `sudo` to run `sh`. Installing UFW from the app works
+with apt, dnf, pacman, zypper and apk. The list of services needs `ss`, part of iproute2. Users whose
+login shell is `csh` or `tcsh` are not supported.
 
 </details>
 
----
+<details>
+<summary><b>I come from version 1.x</b></summary>
 
-## 📄 License
+Your saved servers are imported the first time you open 2.0. Version 1.x never stored passwords, so
+you will be asked for them once.
 
-This project is protected under the [MIT](https://choosealicense.com/licenses/mit/) License. For more details, refer to the [LICENSE](https://choosealicense.com/licenses/mit/) file.
+</details>
 
-[**Return**](#-quick-links)
+## Development
 
----
+Needs Node.js 22.12 or later. On Windows, the tests also need Git for Windows.
+
+```sh
+npm install
+npm run dev        # the app, with live reload
+npm run check      # types, lint, tests and build
+npm run test:e2e   # drives the built app through its main flows
+```
+
+| Folder         | Contents                                                            |
+| -------------- | ------------------------------------------------------------------- |
+| `src/shared`   | Rule model, validation, command building, parsers. No dependencies. |
+| `src/main`     | SSH sessions, scripts run on the server, stored servers             |
+| `src/renderer` | Interface, in React                                                 |
+| `test`         | Tests, and a fake SSH server so that they need no real one          |
+
+### Tests and releases
+
+[One workflow](.github/workflows/ci.yml) looks at the files that changed and runs only what they can
+affect: tests, the interface, a real UFW with real iptables, or the packages for the three systems.
+
+Every push or merge to `master` that changes the app publishes a release with its installers. The
+version comes from the commit messages since the last one:
+
+| Commit                        | Version       |
+| ----------------------------- | ------------- |
+| `fix: …` or anything else     | 2.0.0 → 2.0.1 |
+| `feat: …`                     | 2.0.0 → 2.1.0 |
+| `feat!: …`, `BREAKING CHANGE` | 2.0.0 → 3.0.0 |
+
+To choose it yourself, raise `version` in `package.json` above the last release.
+
+## License
+
+[MIT](LICENSE.txt)
