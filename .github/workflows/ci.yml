@@ -31,6 +31,7 @@ jobs:
       package: ${{ steps.plan.outputs.package }}
       release: ${{ steps.plan.outputs.release }}
       version: ${{ steps.plan.outputs.version }}
+      last: ${{ steps.plan.outputs.last }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -187,8 +188,14 @@ jobs:
           pattern: package-*
           path: packages
           merge-multiple: true
-      - run: gh release create "v$VERSION" packages/* --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
+      # GitHub's own notes only list pull requests, so these come from the commits.
+      - run: |
+          gh api "repos/$GH_REPO/compare/$LAST...$GITHUB_SHA" --jq '.commits[] | select(.parents | length == 1)
+            | "- " + (.commit.message | split("\n")[0]) + " (" + .sha[:7] + ")"' >notes.md
+          printf '\n**All changes:** https://github.com/%s/compare/%s...v%s\n' "$GH_REPO" "$LAST" "$VERSION" >>notes.md
+          gh release create "v$VERSION" packages/* --target "$GITHUB_SHA" --title "v$VERSION" --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           VERSION: ${{ needs.plan.outputs.version }}
+          LAST: ${{ needs.plan.outputs.last }}

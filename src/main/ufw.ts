@@ -41,15 +41,18 @@ const GUARD_SECONDS = 90
 /**
  * Start of every script that changes something. The configuration is copied first, and `fail`
  * puts it back. Losing the connection halfway doesn't stop the script, nor `ufw`: `run` keeps its
- * output from going straight to a connection that may be gone, which would make it fail. `token`
+ * output from going straight to a connection that may be gone, which would make it fail. `put`
+ * replaces files in one go, as fail2ban may be reading them. `token`
  * marks the copy as ours, so that a late rollback never undoes somebody else's change.
  */
 const begin = (token: string): string => `
 trap "" PIPE HUP
 D=${STATE}; T=${token}
 run() { out=$("$@" 2>&1); code=$?; echo "$out"; return $code; }
+put() { cp -p "$1" "$2.ufwm" && mv -f "$2.ufwm" "$2"; }
 restore() {
-cp -p "$1"/*.rules "$1/ufw.conf" /etc/ufw/ && cp -p "$1/default" /etc/default/ufw || return 1
+for f in "$1"/*.rules "$1/ufw.conf"; do put "$f" "/etc/ufw/\${f##*/}" || return 1; done
+put "$1/default" /etc/default/ufw || return 1
 if grep -qi "^ENABLED=yes" /etc/ufw/ufw.conf; then run ufw reload; else run ufw --force disable; fi
 }
 fail() {
