@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1120">
+  <style>
+    .head { fill: #15171c }
+    @media (prefers-color-scheme: dark) { .head { fill: #3d4854 } }
+    .body { animation: float 1.6s ease-in-out infinite alternate; transform-origin: 512px 560px }
+    .eyes { animation: look 9s ease-in-out infinite }
+    circle { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite }
+    ellipse { transform-box: fill-box; transform-origin: center; animation: shadow 1.6s ease-in-out infinite alternate }
+    @keyframes float { from { transform: translateY(30px) rotate(-3deg) } to { transform: translateY(-30px) rotate(3deg) } }
+    @keyframes look { 0%, 20%, 100% { transform: none } 30%, 45% { transform: translate(34px, 8px) } 60%, 80% { transform: translate(-34px, -14px) } }
+    @keyframes blink { 0%, 91%, 97%, 100% { transform: none } 94% { transform: scaleY(.08) } }
+    @keyframes shadow { to { transform: scaleX(.72); opacity: .1 } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+  </style>
+  <ellipse cx="512" cy="1080" rx="270" ry="26" opacity=".2"/>
+  <g class="body">
+    <path class="head" d="M512 64C252 64 64 296 64 560S244 960 512 960S960 824 960 560S772 64 512 64Z"/>
+    <path fill="#fff" d="M512 488C385 282 128 394 128 632C128 800 296 896 512 896S896 800 896 632C896 394 639 282 512 488Z"/>
+    <g class="eyes" fill="#15171c"><circle cx="352" cy="608" r="43"/><circle cx="672" cy="608" r="43"/></g>
+    <path fill="#ff8200" d="M450 642H574Q594 642 582 660L526 734Q512 752 498 734L442 660Q430 642 450 642Z"/>
+  </g>
+</svg>
