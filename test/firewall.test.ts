@@ -1,6 +1,5 @@
 import { appendFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { setTimeout as wait } from 'node:timers/promises'
 import { describe, expect, it, vi } from 'vitest'
 import { applyChange, install, readLogs, readSnapshot } from '../src/main/ufw'
 import { toChange } from '../src/main/validate'
@@ -188,8 +187,7 @@ describe.concurrent('managing the firewall', () => {
     const seen = host.commands.length
     const cut = (async () => {
       const started = (): boolean => host.commands.slice(seen).some((c) => c.includes('port 80'))
-      await vi.waitUntil(started, 30_000)
-      await wait(300)
+      await vi.waitUntil(started, { timeout: 30_000, interval: 5 })
       host.dropClients()
     })()
     await expect(running).rejects.toMatchObject({ code: 'NOT_CONNECTED' })

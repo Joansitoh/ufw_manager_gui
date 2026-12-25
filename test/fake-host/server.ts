@@ -134,6 +134,7 @@ exec "$@"`
               '-c',
               command
                 .replace(/(?<![\w./:])\/(etc|var|sys|proc)\//g, `${root}/$1/`)
+                .replace(':/usr/sbin:/sbin', '') // this computer may have its own ufw
                 .replace('(sleep 90;', `(sleep ${host.guardSeconds};`)
             ],
             {
@@ -141,7 +142,7 @@ exec "$@"`
                 ...process.env,
                 FAKE_ROOT: root,
                 SSH_CONNECTION: '203.0.113.50 51022 10.0.0.5 22',
-                PATH: WINDOWS ? `${root}/bin;${GIT}` : `${root}/bin:${process.env['PATH']}`
+                PATH: WINDOWS ? `${root}/bin;${GIT}` : `${root}/bin:/usr/bin:/bin`
               }
             }
           )
